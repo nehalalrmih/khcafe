@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>KH IL VOSTRO CAFFE | Menu</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400&family=Cinzel:wght@400;700;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gold: #B08D55;
+            --primary-gold-light: #D4B87A;
+            --primary-dark: #1A1A1A;
+            --text-secondary: #777;
+            --bg-base: #F5F3EE;
+            --bg-warm: #FAF8F4;
+            --card-bg: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--primary-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-texture {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23B08D55' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .bg-gradient-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: 
+                radial-gradient(ellipse at 20% 0%, rgba(176,141,85,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 100%, rgba(176,141,85,0.04) 0%, transparent 50%),
+                linear-gradient(180deg, rgba(245,243,238,0) 0%, rgba(245,243,238,0.5) 100%);
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 85vh;
+            min-height: 550px;
+            overflow: hidden;
+            z-index: 5;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 8vh;
+        }
+
+        .hero-img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center 45%;
+            z-index: 1;
+        }
+
+        .hero-gradient {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(180deg, 
+                rgba(0,0,0,0.05) 0%, 
+                rgba(0,0,0,0) 30%, 
+                rgba(0,0,0,0.25) 65%, 
+                rgba(0,0,0,0.55) 100%
+            );
+        }
+
+        .center-box {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 18px;
+            padding: 28px 55px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+            animation: floatBox 6s ease-in-out infinite;
+        }
+
+        @keyframes floatBox {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .box-monogram {
+            font-family: 'Cinzel', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.35);
+            letter-spacing: 6px;
+            margin-bottom: 10px;
+        }
+
+        .box-year {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.9);
+            letter-spacing: 0.5em;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            display: inline-block;
+            padding-top: 10px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .italian-deco {
+            width: 44px;
+            height: 3px;
+            background: linear-gradient(90deg, #009246 33%, #fff 33%, #fff 66%, #CE2B37 66%);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- Filter Bar --- */
+        .filter-bar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(250, 248, 244, 0.95);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(176,141,85,0.08);
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+        .filter-bar::-webkit-scrollbar { display: none; }
+
+        .filter-container {
+            display: flex;
+            gap: 8px;
+            padding: 0 12px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .filter-btn {
+            background: rgba(255,255,255,0.8);
+            border: 1px solid rgba(176,141,85,0.15);
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.35s ease;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-gold-light));
+            opacity: 0;
+            transition: opacity 0.35s;
+            border-radius: 24px;
+        }
+
+        .filter-btn span { position: relative; z-index: 1; }
+        .filter-btn span.ar { font-size: 0.75rem; }
+        .filter-btn span.it { font-size: 0.6rem; font-weight: 600; color: #999; opacity: 0.7; }
+
+        .filter-btn.active {
+            border-color: var(--primary-gold);
+            box-shadow: 0 4px 15px rgba(176,141,85,0.25);
+        }
+        .filter-btn.active::before { opacity: 1; }
+        .filter-btn.active span { color: #fff; }
+        .filter-btn.active span.it { color: rgba(255,255,255,0.8); }
+
+        /* --- Section Headers --- */
+        .section-header {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 0 20px;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: headerFadeIn 0.6s ease forwards;
+        }
+
+        @keyframes headerFadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title-it {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--primary-dark);
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .section-title-ar {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .section-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .section-ornament-line {
+            width: 40px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+        }
+        .section-ornament-diamond {
+            width: 8px;
+            height: 8px;
+            background: var(--primary-gold);
+            transform: rotate(45deg);
+            flex-shrink: 0;
+        }
+
+        /* --- Menu Grid & Cards --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 10px 12px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+            align-items: stretch; 
+        }
+
+        @media (min-width: 768px) {
+            .menu-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 24px 20px 50px; }
+            .filter-container { justify-content: center; padding: 0 20px; }
+            .section-title-it { font-size: 2.5rem; }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        box-shadow 0.4s ease;
+            opacity: 0;
+            transform: translateY(25px);
+            animation: cardFadeIn 0.55s ease forwards;
+            position: relative;
+            will-change: transform;
+        }
+
+        .card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(176,141,85,0.15);
+        }
+
+        .card:active {
+            transform: scale(0.97) !important;
+            transition-duration: 0.1s;
+        }
+
+        @keyframes cardFadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-img-box {
+            width: 100%;
+            height: 300px; 
+            background: transparent; 
+            padding: 0; 
+            margin: 0;
+            display: block;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            padding: 0;
+            margin: 0;
+            transition: transform 0.5s ease;
+        }
+
+        .card-img.contain {
+            object-fit: cover; 
+            object-position: center center;
+            width: 100%;
+            height: 100%;
+            padding: 0; 
+        }
+
+        .card:hover .card-img { transform: scale(1.08); }
+        .card:hover .card-img.contain { transform: scale(1.1); }
+
+        .card-body {
+            padding: 12px 10px 16px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #fff;
+        }
+
+        .item-name-ar {
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.4;
+            margin-bottom: 4px;
+        }
+
+        .item-name-en {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.6rem;
+            color: #bbb;
+            font-style: italic;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .price {
+            font-weight: 800;
+            color: var(--primary-gold);
+            font-size: 0.95rem;
+            background: linear-gradient(135deg, #FFFCF5, #FFF8EB);
+            padding: 6px 0;
+            border-radius: 8px;
+            display: block;
+            width: 100%;
+            border: none; 
+        }
+
+        .price-options {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 4px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid rgba(176,141,85,0.15);
+        }
+
+        .price-opt {
+            font-weight: 700;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .price-opt span.size {
+            color: var(--primary-gold);
+            font-weight: 600;
+            font-size: 0.65rem;
+            min-width: 15px;
+        }
+
+        .price-opt-val {
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .flavor-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 6px;
+            padding: 0 4px;
+        }
+
+        .flavor-tag {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 12px;
+            border: none;
+            background-color: rgba(245, 243, 238, 0.8);
+            color: var(--primary-dark);
+            cursor: default;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+        }
+
+        .flavor-tag:hover {
+            background-color: rgba(176,141,85, 0.15);
+        }
+
+        .flavor-tag.featured {
+            background-color: var(--primary-gold);
+            color: #fff;
+            box-shadow: 0 2px 6px rgba(176,141,85,0.3);
+        }
+
+        .has-variants .price { display: none; }
+
+        /* ================= DETAIL PANEL ================= */
+        .detail-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 900;
+            background: rgba(26, 26, 26, 0.6); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .detail-backdrop.active { opacity: 1; pointer-events: all; }
+        .detail-backdrop.closing { opacity: 0; transition-duration: 0.3s; }
+
+        .detail-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0; right: 0;
+            z-index: 910;
+            background: var(--bg-warm);
+            border-radius: 24px 24px 0 0;
+            max-height: 92vh; 
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            transform: translateY(100%) scale(0.95);
+            transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.4s ease;
+            opacity: 0; 
+            box-shadow: 0 -10px 60px rgba(0,0,0,0.25);
+            will-change: transform, opacity;
+        }
+        .detail-panel::-webkit-scrollbar { display: none; }
+
+        .detail-panel.active { transform: translateY(0) scale(1); opacity: 1; }
+        .detail-panel.closing { transform: translateY(100%) scale(0.95); opacity: 0; transition-duration: 0.4s; }
+
+        .panel-handle {
+            width: 40px;
+            height: 4px;
+            background: rgba(176,141,85,0.3);
+            border-radius: 4px;
+            margin: 12px auto 0;
+        }
+
+        .panel-close {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.95);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--primary-dark);
+            transition: all 0.3s;
+            z-index: 5;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .panel-close:hover {
+            background: var(--primary-dark);
+            color: #fff;
+            transform: rotate(90deg);
+        }
+
+        .panel-img-container {
+            width: 100%;
+            height: 50vh; 
+            min-height: 300px;
+            max-height: 500px; 
+            background: var(--bg-warm); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 8px;
+            border-radius: 24px 24px 0 0;
+            padding: 20px; 
+        }
+
+        .panel-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            transform: scale(0.95); 
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s;
+            will-change: transform;
+        }
+
+        .detail-panel.active .panel-img { transform: scale(1); }
+
+        .panel-info {
+            padding: 20px 24px 60px;
+            text-align: center;
+        }
+
+        .panel-name-ar {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.3;
+            margin-bottom: 8px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .detail-panel.active .panel-name-ar { animation: panelSlideUp 0.6s cubic-bezier(0.19, 1, 0.22, 1) 0.2s forwards; }
+
+        .panel-name-it {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: #aaa;
+            font-style: italic;
+            letter-spacing: 1.5px;
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        .detail-panel.active .panel-name-it { animation: panelSlideUp 0.6s cubic-bezier(0.19, 1, 0.22, 1) 0.3s forwards; }
+
+        .panel-deco {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            opacity: 0;
+        }
+
+        .detail-panel.active .panel-deco { animation: panelFadeInScale 0.6s ease 0.4s forwards; }
+
+        .panel-deco-line {
+            width: 0;
+            height: 1.5px;
+            background: var(--primary-gold);
+            transition: width 0.6s cubic-bezier(0.19, 1, 0.22, 1) 0.5s;
+        }
+
+        .detail-panel.active .panel-deco-line { width: 45px; }
+
+        .panel-deco-diamond {
+            width: 7px;
+            height: 7px;
+            background: var(--primary-gold);
+            transform: rotate(45deg) scale(0);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s;
+        }
+
+        .detail-panel.active .panel-deco-diamond { transform: rotate(45deg) scale(1); }
+
+        .panel-price {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: var(--primary-gold);
+            opacity: 0;
+            transform: translateY(15px);
+            margin-bottom: 24px;
+        }
+
+        .detail-panel.active .panel-price { animation: panelSlideUp 0.6s cubic-bezier(0.19, 1, 0.22, 1) 0.5s forwards; }
+
+        .panel-price-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFFCF5, #FFF8EB);
+            padding: 12px 40px;
+            border-radius: 14px;
+            border: none;
+            box-shadow: 0 4px 20px rgba(176,141,85,0.1);
+        }
+
+        .panel-variants-list {
+            display: none; 
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        
+        .detail-panel.active .panel-variants-list { display: flex; animation: panelSlideUp 0.6s cubic-bezier(0.19, 1, 0.22, 1) 0.5s forwards; }
+
+        /* Standard Variant Item (Vertical List) */
+        .panel-variant-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.6);
+            border: none;
+            padding: 14px 16px;
+            border-radius: 12px;
+            transition: background 0.3s;
+        }
+
+        .panel-variant-item:hover { background: rgba(255, 255, 255, 0.9); }
+
+        .panel-variant-name {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .panel-variant-price {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--primary-gold);
+        }
+
+        /* Grouped Variant Row (Side by Side Prices) */
+        .panel-variant-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(176,141,85,0.05);
+        }
+
+        .variant-flavor-name {
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            flex: 1;
+            text-align: right;
+            margin-left: 10px;
+        }
+
+        .variant-prices-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .variant-price-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(176,141,85,0.2);
+            border-radius: 8px;
+            padding: 4px 12px;
+            min-width: 60px;
+        }
+
+        .variant-size-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+        }
+
+        .variant-price-val {
+            font-weight: 800;
+            color: var(--primary-gold);
+            font-size: 1rem;
+        }
+
+        @keyframes panelSlideUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes panelFadeInScale { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        .detail-panel.closing .panel-name-ar,
+        .detail-panel.closing .panel-name-it,
+        .detail-panel.closing .panel-deco,
+        .detailPanel.closing .panel-price,
+        .detailPanel.closing .panel-variants-list { animation: panelFadeOut 0.2s ease forwards; }
+
+        .detail-panel.closing .panel-deco-line { width: 0 !important; transition: width 0.2s ease; }
+
+        @keyframes panelFadeOut { to { opacity: 0; transform: translateY(-10px); } }
+
+        @media (min-width: 768px) {
+            .detail-panel {
+                left: 50%;
+                right: auto;
+                width: 480px;
+                transform: translate(-50%, 100%) scale(0.95); 
+                border-radius: 28px 28px 0 0;
+            }
+            .detail-panel.active { transform: translate(-50%, 0) scale(1); }
+            .detail-panel.closing { transform: translate(-50%, 100%) scale(0.95); }
+            .panel-img-container { 
+                height: 400px; 
+                padding: 40px; 
+            }
+            .panel-name-ar { font-size: 2.6rem; }
+        }
+
+        .menu-footer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px 20px 60px;
+            border-top: 1px solid rgba(176,141,85,0.1);
+            margin: 0 12px;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+        }
+
+        .footer-italian {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.8rem;
+            color: #bbb;
+            font-style: italic;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .footer-deco {
+            width: 30px;
+            height: 2px;
+            background: linear-gradient(90deg, #009246 33%, #fff 33%, #fff 66%, #CE2B37 66%);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+    <div class="bg-texture"></div>
+    <div class="bg-gradient-overlay"></div>
+
+    <header class="hero-section">
+        <img src="https://z-cdn-media.chatglm.cn/files/33d64cf3-27dc-4877-a8f4-22ef7466a714.jpg?auth_key=1879744017-9261e1fa78da48b19e7c01d7f8d506c3-0-51fa705cbfca659eff3c5c3ffc33bf56" alt="KH Il Vostro Caffe Facade" class="hero-img">
+        <div class="hero-gradient"></div>
+        <div class="center-box">
+            <div class="box-monogram">KH</div>
+            <div class="box-year">EST. 2025</div>
+            <div class="italian-deco"></div>
+        </div>
+    </header>
+
+    <div style="position: relative; z-index: 10;">
+        <nav class="filter-bar">
+            <div class="filter-container">
+                <button class="filter-btn active" onclick="filterData('all', this)">
+                    <span class="ar">الكل</span>
+                    <span class="it">Tutti</span>
+                </button>
+                <button class="filter-btn" onclick="filterData('hot', this)">
+                    <span class="ar">ساخنة</span>
+                    <span class="it">Calde</span>
+                </button>
+                <button class="filter-btn" onclick="filterData('cold', this)">
+                    <span class="ar">باردة</span>
+                    <span class="it">Fredde</span>
+                </button>
+                <button class="filter-btn" onclick="filterData('dolci', this)">
+                    <span class="ar">حلويات</span>
+                    <span class="it">Dolci</span>
+                </button>
+            </div>
+        </nav>
+
+        <main class="menu-grid" id="grid"></main>
+
+        <footer class="menu-footer">
+            <div class="footer-logo">KH</div>
+            <div class="footer-italian">IL VOSTRO CAFFE & DOLCE</div>
+            <div class="footer-deco"></div>
+        </footer>
+    </div>
+
+    <div class="detail-backdrop" id="detailBackdrop" onclick="closeDetail()"></div>
+
+    <div class="detail-panel" id="detail-panel">
+        <div class="panel-handle"></div>
+        <button class="panel-close" onclick="closeDetail()">✕</button>
+        <div class="panel-img-container">
+            <img id="panelImg" src="" alt="" class="panel-img">
+        </div>
+        <div class="panel-info">
+            <div class="panel-name-ar" id="panelNameAr"></div>
+            <div class="panel-name-it" id="panelNameIt"></div>
+            <div class="panel-deco">
+                <div class="panel-deco-line"></div>
+                <div class="panel-deco-diamond"></div>
+                <div class="panel-deco-line"></div>
+            </div>
+            
+            <div class="panel-price" id="panelPriceContainer">
+                <span class="panel-price-badge" id="panelPrice"></span>
+            </div>
+
+            <div id="panelVariants" class="panel-variants-list"></div>
+        </div>
+    </div>
+
+    <script>
+        // Canvas Logic (Background Animation)
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouseX = 0, mouseY = 0;
+
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+
+        class Particle {
+            constructor() { this.reset(true); }
+            reset(init) {
+                this.x = Math.random() * canvas.width;
+                this.y = init ? Math.random() * canvas.height : canvas.height + Math.random() * 80;
+                this.radius = Math.random() * 50 + 15;
+                this.baseSpeedY = Math.random() * 0.4 + 0.15;
+                this.speedY = this.baseSpeedY;
+                this.speedX = (Math.random() - 0.5) * 0.2;
+                this.opacity = Math.random() * 0.06 + 0.015;
+                this.baseOpacity = this.opacity;
+                const colors = ['176, 141, 85', '200, 180, 160', '212, 184, 122', '180, 160, 130'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.pulseSpeed = Math.random() * 0.02 + 0.005;
+                this.pulseOffset = Math.random() * Math.PI * 2;
+                this.time = 0;
+            }
+            update() {
+                this.time += this.pulseSpeed;
+                const dx = mouseX - this.x;
+                const dy = mouseY - this.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 200) {
+                    const force = (200 - dist) / 200 * 0.15;
+                    this.x -= dx * force * 0.01;
+                    this.y -= dy * force * 0.01;
+                }
+                this.y -= this.speedY;
+                this.x += this.speedX + Math.sin(this.time + this.pulseOffset) * 0.15;
+                this.opacity = this.baseOpacity + Math.sin(this.time * 2 + this.pulseOffset) * 0.015;
+                if (this.y < -this.radius * 2) this.reset(false);
+            }
+            draw() {
+                const r = Math.max(0.1, this.radius);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color}, ${Math.max(0, this.opacity)})`;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor(canvas.width / 25), 50);
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+        }
+
+        function animateBg() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateBg);
+        }
+
+        window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+        resizeCanvas(); initParticles(); animateBg();
+
+        // Menu Data
+        const sections = {
+            hot: { it: 'Bevande Calde', ar: 'المشروبات الساخنة' },
+            cold: { it: 'Bevande Fredde', ar: 'المشروبات الباردة' },
+            dolci: { it: 'Dolci', ar: 'الحلويات والمخبوزات' }
+        };
+
+        /* === Hot Drinks === */
+        const hotItems = [
+            {
+                id: 4,
+                ar: "اسبريسو كلاسيك",
+                it: "Espresso Italiano",
+                prices: [
+                    { label: 'س', price: '4 د.ل', desc: 'سينغل' },
+                    { label: 'د', price: '6 د.ل', desc: 'دوبل' }
+                ],
+                cat: "hot",
+                img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=400&q=80",
+                isTransparent: false
+            },
+            {
+                id: 5,
+                ar: "كابتشينو كريمي",
+                it: "Cappuccino Classico",
+                prices: [
+                    { label: 'عادي', price: '7 د.ل', desc: 'عادي' },
+                    { label: 'كبير', price: '9 د.ل', desc: 'كبير' }
+                ],
+                cat: "hot",
+                img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=400&q=80",
+                isTransparent: false
+            },
+            {
+                id: 6,
+                ar: "كافيه لاتيه ناعم",
+                it: "Caffè Latte Vellutato",
+                prices: [
+                    { label: 'ص', price: '8 د.ل', desc: 'صغير' },
+                    { label: 'ك', price: '11 د.ل', desc: 'كبير' }
+                ],
+                cat: "hot",
+                img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&q=80",
+                isTransparent: false
+            },
+            { id: 7, ar: "لاتيه تركي حار", it: "Latte Turco Caldo", price: "10 د.ل", cat: "hot", img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=400&q=80", isTransparent: false },
+            { id: 8, ar: "موكا شوكولاتة", it: "Caffè Mocha Cioccolato", price: "11 د.ل", cat: "hot", img: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=400&q=80", isTransparent: false }
+        ];
+
+        /* === Juices (Restored) === */
+        const juicesOriginal = [
+            { 
+                id: 1, 
+                ar: "عصير مانجو", 
+                it: "Succo di mango", 
+                cat: "cold", 
+                subcat: "juices", 
+                img: "mango.jpg", 
+                isTransparent: true,
+                variants: [
+                    { name: "كوب", price: "9 د.ل" },
+                    { name: "لتر", price: "20 د.ل" }
+                ]
+            },
+             { 
+                id: 72, 
+                ar: " عصير عنب", 
+                it: "Succo di Uva", 
+                cat: "cold", 
+                subcat: "juices", 
+                img: "grape.jpg", 
+                isTransparent: true,
+                variants: [
+                    { name: "كوب", price: "10 د.ل" },
+                    { name: "لتر", price: "28 د.ل" }
+                ]
+            },
+            { 
+                id: 32, 
+                ar: "عصير فراولة", 
+                it: "Succo di Fragola", 
+                cat: "cold", 
+                subcat: "juices", 
+                img: "strw.jpg", 
+                isTransparent: true,
+                variants: [
+                    { name: "كوب", price: "7 د.ل" },
+                    { name: "لتر", price: "17 د.ل" }
+                ]
+            },
+            { 
+                id: 30, 
+                ar: "فروتا", 
+                it: "Fruita", 
+                cat: "cold", 
+                subcat: "juices", 
+                img: "fruita.PNG", 
+                isTransparent: true,
+                variants: [
+                    { name: "كوب", price: "10 د.ل" },
+                ]
+            },
+            { 
+                id: 2, 
+                ar: "ليمون بالنعناع", 
+                it: "Limone e Menta", 
+                cat: "cold", 
+                subcat: "juices", 
+                img: "lemon.jpg", 
+                isTransparent: true,
+                variants: [
+                    { name: "كوب", price: "8 د.ل" },
+                    { name: "لتر", price: "16 د.ل" }
+                ]
+            },
+            { 
+                id: 74, 
+                ar: "عصير اناناس", 
+                it: "Succo di Ananas", 
+                cat: "cold", 
+                subcat: "juices", 
+                img: "ananas.jpg", 
+                isTransparent: true,
+                variants: [
+                    { name: "كوب", price: "12 د.ل" },
+                    { name: "لتر", price: "30 د.ل" }
+                ]
+            },
+             { 
+                id: 75, 
+                ar: "عصير  جوافة", 
+                it: "Succo di Guava", 
+                cat: "cold", 
+                subcat: "juices", 
+                img: "gwafa.jpg", 
+                isTransparent: true,
+                variants: [
+                    { name: "كوب", price: "8 د.ل" },
+                    { name: "لتر", price: "18 د.ل" }
+                ]
+            },
+            { 
+                id: 73, 
+                ar: "عصير مانجو وفراولة", 
+                it: "Succo di Mango e Fragola", 
+                cat: "cold", 
+                subcat: "juices", 
+                img: "mangos.PNG", 
+                isTransparent: true,
+                variants: [
+                      { name: "كوب", price: "8 د.ل" },
+                ]
+            },
+            { 
+                id: 29, 
+                ar: "عصير كوكتيل", 
+                it: "Su cco di Cocktail", 
+                cat: "cold", 
+                subcat: "juices", 
+                img: "koktal.jpg", 
+                isTransparent: true,
+                variants: [
+                    { name: "كوب صغير", price: "10 د.ل" },
+                    { name: "لتر", price: "20 د.ل" }
+                ]
+            },
+            { 
+                id: 35, 
+                ar: "عصير برتقال", 
+                it: "Succo di Arancia", 
+                cat: "cold", 
+                subcat: "juices", 
+                img: "orange.jpg", 
+                isTransparent: true,
+                variants: [
+                    { name: "كوب", price: "8 د.ل" },
+                    { name: "لتر", price: "18 د.ل" }
+                ]
+            },
+            { 
+                id: 36, 
+                ar: "عصير أفوكادو", 
+                it: "Succo di Avocado", 
+                cat: "cold", 
+                subcat: "juices", 
+                img: "avocado.PNG", 
+                isTransparent: true,
+                variants: [
+                    { name: "كوب", price: "17 د.ل" },
+                    { name: "لتر", price: "50 د.ل" }
+                ]
+            },
+            { 
+                id: 37, 
+                ar: "جوافة وبنجر", 
+                it: "Guava e Barbabietola", 
+                cat: "cold", 
+                subcat: "juices", 
+                img: "gwafas.jpg", 
+                isTransparent: true,
+                    variants: [
+                    { name: "كوب", price: "8 د.ل" },
+                ]
+            },
+        ];
+
+        /* === Iced Coffee (Restored) === */
+        const icedCoffee = [
+            { id: 9, ar: "Iced latte", it: "Caffè Freddo Italiano", price: "14 د.ل", cat: "cold", subcat: "iced", img: "icedlatte.jpg", isTransparent: true },
+            { id: 10, ar: "Iced pistachio latte", it: "Caffè Freddo al Pistacchio", price: "15 د.ل", cat: "cold", subcat: "iced", img: "icedpist.jpg", isTransparent: true },
+            { 
+                id: 11, 
+                ar: "Frappuccino", 
+                it: "Frappuccino", 
+                cat: "cold", 
+                subcat: "iced", 
+                img: "frap.jpg", 
+                isTransparent: true,
+                     variants: [
+                    { name: "كلاسيك", price: "12 د.ل" },
+                    { name: "كراميل", price: "16 د.ل" }
+                ]
+           
+            },
+            { id: 12, ar: "Iced blue coffee", it: "Caffè Freddo Blu", price: "15 د.ل", cat: "cold", subcat: "iced", img: "icedblu.jpg", isTransparent: true },
+            { id: 23, ar: "Caramel iced coffee", it: "Caffè Caramello Freddo", price: "14 د.ل", cat: "cold", subcat: "iced", img: "https://z-cdn-media.chatglm.cn/files/78bfb4b4-d29b-4c44-af58-51a809c9f73f.png?auth_key=1879696418-8d5d0728806447fc90547c9bf918d4a3-0-ebb29d03f020c07eadf78b6184e57add", isTransparent: true },
+            { id: 60, ar: "Vanilla iced coffee", it: "Caffè Vanilla Freddo", price: "15 د.ل", cat: "cold", subcat: "iced", img: "icedvanilla.jpg", isTransparent: true },
+            { id: 61, ar: "Iced coffee strawberry", it: "Caffè Fragola Freddo", price: "14 د.ل", cat: "cold", subcat: "iced", img: "icedstrw.jpg", isTransparent: true },
+            { id: 62, ar: "قهوة مثلجة مغلقة", it: "Caffè Freddo Coperto", price: "14 د.ل", cat: "cold", subcat: "iced", img: "https://z-cdn-media.chatglm.cn/files/7e121522-c859-49c1-878d-adfbb776c406.png?auth_key=1880490674-4bf32dd1f95746d0a7a3f4a0c39bc8e9-0-f2ff87fd71ba0cd723a846ee5dbc021a", isTransparent: true },
+            { id: 63, ar: "اسبريسو مثلج", it: "Espresso Ghiacciato", price: "15 د.ل", cat: "cold", subcat: "iced", img: "https://z-cdn-media.chatglm.cn/files/850c231c-7747-4ab7-b4b5-6491f5c9759a.png?auth_key=1880490674-2f7cdfb7911843f7ac7621094292882e-0-45575632bb895e501baba2ba01bcb7b5", isTransparent: true },
+            { id: 64, ar: "قهوة خضراء للطاقة", it: "Caffè Verde Energy", price: "16 د.ل", cat: "cold", subcat: "iced", img: "https://z-cdn-media.chatglm.cn/files/e95bdb21-63f6-46e2-a4eb-9725aaf30633.png?auth_key=1880490674-08912abe766145ffb774fdff99a34cd1-0-99c3c01735bddf47a2af9607ee758e81", isTransparent: true },
+            { id: 65, ar: "قهوة مخلوطة بالثلج", it: "Caffè Misto Ghiaccio", price: "15 د.ل", cat: "cold", subcat: "iced", img: "https://z-cdn-media.chatglm.cn/files/d8add2e8-2b28-475c-8c54-4427c7743b92.png?auth_key=1880490674-b36ad74ae2fa4ea28cb9dd782cf27dca-0-648eab68abc447b0880d179679240da8", isTransparent: true },
+            { id: 66, ar: "ماكياتو مثلج", it: "Macchiato Ghiacciato", price: "15 د.ل", cat: "cold", subcat: "iced", img: "https://z-cdn-media.chatglm.cn/files/a93156bc-2491-4d03-8cfd-ae9c6018e432.png?auth_key=1880490674-f1ca6a3abaf74dd49b631cc73d632f08-0-b6e8270a0815b44b11239e03d96a86ee", isTransparent: true },
+            { id: 67, ar: "لاتيه مثلج كريمي", it: "Latte Ghiacciato Cremoso", price: "16 د.ل", cat: "cold", subcat: "iced", img: "https://z-cdn-media.chatglm.cn/files/9528acd2-6b6a-4587-ab68-b6b70e503743.png?auth_key=1880490674-eb07abb419634b75a42fa11c9c330ef7-0-6ddb7dea09a60e189b91895bed4671be", isTransparent: true },
+            { id: 68, ar: "قهوة مصبوبة", it: "Caffè Versato", price: "14 د.ل", cat: "cold", subcat: "iced", img: "https://z-cdn-media.chatglm.cn/files/614cdee0-0084-436c-a44c-65977a15fc7b.png?auth_key=1880490674-8305f79d7c3a4f48a4bda26eb8f97522-0-b325010d077a9bbd4c2a84e87f5e30ea", isTransparent: true },
+            { 
+                id: 69, 
+                ar: "سوشي القهوة (ماتشا)", 
+                it: "Sücchi Caffè (Matcha)", 
+                cat: "cold", 
+                subcat: "iced", 
+                img: "https://z-cdn-media.chatglm.cn/files/cd3e8324-b446-4ddf-ae7c-918ea02665be.png?auth_key=1880558354-fcef485f612244ee9081df98d707268a-0-06ddbb358e2dd4a598fd76eddc89fb76", 
+                isTransparent: true,
+                variants: [
+                    { name: "ماتشا فانيليا", price: "18 د.ل" },
+                    { name: "ماتشا فراولة", price: "18 د.ل" },
+                    { name: "ماتشا كراميل", price: "18 د.ل" },
+                    { name: "ماتشا علكة", price: "18 د.ل" },
+                    { name: "ماتشا كلاسيك", price: "17 د.ل" }
+                ]
+            }
+        ];
+
+        /* === Smoothies (Side-by-Side Structure) === */
+        const smoothies = [
+            {
+                id: 200,
+                ar: "السموثي",
+                it: "Smoothies",
+                cat: "cold",
+                subcat: "smoothie",
+                img: "smoothies_category.jpg",
+                isTransparent: true,
+                // New Structure: Grouped by Flavor with Side-by-Side Prices
+                variants: [
+                    { flavor: "سموثي فراولة", cup: "9 د.ل", liter: "22 د.ل" },
+                    { flavor: "سموثي علكة", cup: "10 د.ل", liter: "24 د.ل" },
+                    { flavor: "سموثي باشن فروت", cup: "12 د.ل", liter: "28 د.ل" },
+                    { flavor: "سموثي أفوكادو", cup: "14 د.ل", liter: "35 د.ل" },
+                    { flavor: "سموثي توت مختلط", cup: "11 د.ل", liter: "26 د.ل" }
+                ]
+            }
+        ];
+
+        /* === Mojito (Side-by-Side Structure) === */
+        const mojito = [
+            {
+                id: 201,
+                ar: "الموخيتو",
+                it: "Mojito",
+                cat: "cold",
+                subcat: "mojito",
+                img: "mojito_category.jpg",
+                isTransparent: true,
+                variants: [
+                    { flavor: "موخيتو ليمون", cup: "8 د.ل", liter: "20 د.ل" },
+                    { flavor: "موخيتو فراولة", cup: "9 د.ل", liter: "22 د.ل" },
+                    { flavor: "موخيتو أزرق", cup: "10 د.ل", liter: "24 د.ل" },
+                    { flavor: "موخيتو دراق", cup: "10 د.ل", liter: "24 د.ل" }
+                ]
+            }
+        ];
+
+        /* === Milkshake (Side-by-Side Structure) === */
+        const milkshake = [
+            {
+                id: 202,
+                ar: "الميلك شيك",
+                it: "Milkshakes",
+                cat: "cold",
+                subcat: "shake",
+                img: "milkshake_category.jpg",
+                isTransparent: false,
+                variants: [
+                    { flavor: "ميلك شيك شوكولاتة", cup: "12 د.ل", liter: "28 د.ل" },
+                    { flavor: "ميلك شيك أوريو", cup: "14 د.ل", liter: "32 د.ل" },
+                    { flavor: "ميلك شيك كيندر", cup: "15 د.ل", liter: "35 د.ل" },
+                    { flavor: "ميلك شيك لوتس", cup: "15 د.ل", liter: "35 د.ل" }
+                ]
+            }
+        ];
+
+        /* قسم الحلويات (Dolci) */
+        const dolciItems = [
+            { id: 50, ar: "تشيز كيك", it: "Cheesecake", price: "10 د.ل", cat: "dolci", img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=400&q=80", isTransparent: false },
+            { id: 51, ar: "تيراميسو", it: "Tiramisù", price: "12 د.ل", cat: "dolci", img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=400&q=80", isTransparent: false },
+            { id:52, ar: "كرواسون شوكولاتة", it: "Cornetto Cioccolato", price: "5 د.ل", cat: "dolci", img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=400&q=80", isTransparent: false }
+        ];
+
+        // Combine all items
+        const allItems = [
+            ...hotItems, 
+            ...juicesOriginal, 
+            ...icedCoffee, 
+            ...mojito, 
+            ...milkshake, 
+            ...smoothies, 
+            ...dolciItems
+        ];
+
+        // --- Render Logic ---
+        function renderGrid(filter) {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+            
+            let currentSection = null;
+
+            const addSectionHeader = (cat) => {
+                if (!sections[cat]) return;
+                const header = document.createElement('div');
+                header.className = 'section-header';
+                header.innerHTML = `
+                    <div class="section-title-it">${sections[cat].it}</div>
+                    <div class="section-title-ar">${sections[cat].ar}</div>
+                    <div class="section-ornament">
+                        <div class="section-ornament-line"></div>
+                        <div class="section-ornament-diamond"></div>
+                        <div class="section-ornament-line"></div>
+                    </div>
+                `;
+                grid.appendChild(header);
+                currentSection = cat;
+            };
+
+            allItems.forEach((item, index) => {
+                if (filter !== 'all' && item.cat !== filter) return;
+                
+                if (currentSection !== item.cat) {
+                    addSectionHeader(item.cat);
+                }
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.animationDelay = `${index * 0.05}s`;
+                card.onclick = () => openDetail(item.id);
+
+                const imgClass = item.isTransparent ? 'card-img contain' : 'card-img';
+
+                let priceHtml = '';
+                let hasVariantsClass = '';
+
+                if (item.prices && item.prices.length > 0) {
+                    priceHtml = `<div class="price-options">`;
+                    item.prices.forEach(p => {
+                        priceHtml += `
+                            <div class="price-opt">
+                                <span class="size">${p.label}</span>
+                                <span class="price-opt-val">${p.price}</span>
+                            </div>
+                        `;
+                    });
+                    priceHtml += `</div>`;
+                } else if (item.variants && item.variants.length > 0) {
+                    hasVariantsClass = 'has-variants';
+                    priceHtml = `<div class="flavor-group">`;
+                    item.variants.slice(0, 3).forEach((v, i) => {
+                        const featured = i === 0 ? 'featured' : '';
+                        // Handle different data structures for tags
+                        let tagName = "";
+                        if(v.flavor) tagName = v.flavor;
+                        else if(v.name) tagName = v.name.split('(')[0].trim();
+                        else tagName = "اختيار";
+
+                        priceHtml += `<span class="flavor-tag ${featured}">${tagName}</span>`;
+                    });
+                    if (item.variants.length > 3) {
+                        priceHtml += `<span class="flavor-tag">+ المزيد</span>`;
+                    }
+                    priceHtml += `</div>`;
+                } else if (item.price) {
+                    priceHtml = `<span class="price">${item.price}</span>`;
+                }
+
+                card.innerHTML = `
+                    <div class="card-img-box">
+                        <img src="${item.img}" alt="${item.ar}" class="${imgClass}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
+                    </div>
+                    <div class="card-body ${hasVariantsClass}">
+                        <div>
+                            <div class="item-name-ar">${item.ar}</div>
+                            <div class="item-name-en">${item.it || ''}</div>
+                        </div>
+                        ${priceHtml}
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // --- Functions ---
+
+        function filterData(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderGrid(category);
+        }
+
+        function openDetail(id) {
+            const item = allItems.find(i => i.id === id);
+            if (!item) return;
+
+            document.getElementById('panelImg').src = item.img;
+            document.getElementById('panelNameAr').textContent = item.ar;
+            document.getElementById('panelNameIt').textContent = item.it;
+
+            const priceContainer = document.getElementById('panelPriceContainer');
+            const priceBadge = document.getElementById('panelPrice');
+            const variantsList = document.getElementById('panelVariants');
+
+            priceContainer.style.display = 'none';
+            variantsList.innerHTML = '';
+            variantsList.style.display = 'none';
+
+            if (item.variants && item.variants.length > 0) {
+                variantsList.style.display = 'flex';
+                
+                // CHECK IF DATA IS GROUPED (Side-by-Side)
+                // Check if first item has 'flavor' key (specific to Smoothie/Mojito/Milkshake)
+                if (item.variants[0].flavor) {
+                    item.variants.forEach(v => {
+                        const row = document.createElement('div');
+                        row.className = 'panel-variant-row';
+                        row.innerHTML = `
+                            <div class="variant-flavor-name">${v.flavor}</div>
+                            <div class="variant-prices-container">
+                                <div class="variant-price-box">
+                                    <span class="variant-size-label">كوب</span>
+                                    <span class="variant-price-val">${v.cup}</span>
+                                </div>
+                                <div class="variant-price-box">
+                                    <span class="variant-size-label">لتر</span>
+                                    <span class="variant-price-val">${v.liter}</span>
+                                </div>
+                            </div>
+                        `;
+                        variantsList.appendChild(row);
+                    });
+                } 
+                // ELSE STANDARD LIST (Vertical)
+                else {
+                    item.variants.forEach(v => {
+                        const div = document.createElement('div');
+                        div.className = 'panel-variant-item';
+                        div.innerHTML = `
+                            <span class="panel-variant-name">${v.name}</span>
+                            <span class="panel-variant-price">${v.price}</span>
+                        `;
+                        variantsList.appendChild(div);
+                    });
+                }
+            } else if (item.prices && item.prices.length > 0) {
+                priceContainer.style.display = 'block';
+                priceBadge.textContent = item.prices[0].price + (item.prices.length > 1 ? '+' : '');
+            } else if (item.price) {
+                priceContainer.style.display = 'block';
+                priceBadge.textContent = item.price;
+            }
+
+            document.getElementById('detailBackdrop').classList.add('active');
+            document.getElementById('detail-panel').classList.add('active');
+        }
+
+        function closeDetail() {
+            const backdrop = document.getElementById('detailBackdrop');
+            const panel = document.getElementById('detail-panel');
+
+            backdrop.classList.remove('active');
+            panel.classList.remove('active');
+            panel.classList.add('closing');
+
+            setTimeout(() => {
+                panel.classList.remove('closing');
+            }, 400);
+        }
+
+        // Initialize the grid
+        renderGrid('all');
+
+    </script>
+</body>
+</html>
